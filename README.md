@@ -23,12 +23,14 @@ Ensure the following are installed:
 - [Git](https://git-scm.com/downloads)
 
 ## Project Structure
+```plaintext
 ├── app/                    # Django RealWorld app (settings, URLs, Docker config)
 ├── terraform/              # Terraform configurations and scripts
 │   ├── scripting/          # Automation scripts for setup, deploy, and cleanup
 │   └── testing/            # Test scripts for infrastructure and endpoints
 ├── topology.png            # Architecture diagram
 └── README.md               # Project documentation
+```
 
 ## Setup Instructions
 
@@ -74,13 +76,19 @@ The deploy.sh script builds the Docker image, pushes it to Azure Container Regis
 ```
 
 7. **Verify Deployment**
-Check the application endpoints, see the <vm-public-ip> in trraform outputs
-# Health check
-curl http://<vm-public-ip>:8000/health/
-# Swagger UI
-curl http://<vm-public-ip>:8000/swagger/
-# Admin login (requires superuser)
-curl http://<vm-public-ip>:8000/admin/
+After deployment, check the application endpoints using the public IP of Application Gateways. 
+Retrieve the IP from Terraform outputs:
+```bash
+terraform output app_gw_public_ip_address
+```
+Replace <vm-public-ip> in the commands below with the outputted IP address (e.g., 74.248.129.179).
+
+- Health check
+curl http://`<vm-public-ip>`:8000/health/
+- Swagger UI
+curl http://`<vm-public-ip>`:8000/swagger/
+- Admin login (requires superuser)
+curl http://`<vm-public-ip>`:8000/admin/
 
 8. **Run tests (Optional)**
 Test the infrastructure and endpoints:
@@ -92,7 +100,7 @@ chmod +x docker_endpoint_test.sh resource_test.sh
 cd ..
 ```
 
-8. **Clean up Azure resources**
+9. **Clean up Azure resources**
 To prevent unnecessary costs clean up all the Azure resources.
 ```bash
 cd terraform

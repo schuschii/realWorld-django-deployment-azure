@@ -57,30 +57,31 @@ chmod +x setup.sh generate_key.sh backend-init.sh postgres-init.sh start.sh stop
 cd ..
 ```
 
-4. **Run setup script in scripting folder**
+4. **Run setup script in scripting folder:**
 The setup.sh script initializes Terraform, generates SSH keys, and creates an Azure Service Principal for authentication.
 ```bash
 ./scripting/setup.sh
 ```
 
-5. **Start provisioning of Azure resources** 
+5. **Start provisioning of Azure resources:** 
 The start.sh script formats, validates, and applies the Terraform configuration to create the VM, networking, and PostgreSQL database.
 ```bash
 ./scripting/start.sh
 ```
 
-6. **Deployment of realWorld application**
+6. **Deployment of realWorld application:**
 The deploy.sh script builds the Docker image, pushes it to Azure Container Registry (ACR), and runs the container on the VM.
 ```bash
 ./scripting/deploy.sh
 ```
 
-7. **Verify Deployment**
+7. **Verify Deployment:**
 After deployment, check the application endpoints using the public IP of Application Gateways. 
-Retrieve the IP from Terraform outputs:
+Retrieve the IP from terraform outputs in terraform folder: 
 ```bash
-terraform output app_gw_public_ip_address
+terraform output app_gw_public_ip  
 ```
+
 Replace <vm-public-ip> in the commands below with the outputted IP address (e.g., 74.248.129.179).
 
 - Health check
@@ -90,28 +91,26 @@ curl http://`<vm-public-ip>`:8000/swagger/
 - Admin login (requires superuser)
 curl http://`<vm-public-ip>`:8000/admin/
 
-8. **Run tests (Optional)**
+8. **Run tests (optional):**
 Test the infrastructure and endpoints:
 ```bash
 cd testing
-chmod +x docker_endpoint_test.sh resource_test.sh
-./docker_endpoint_test.sh
-./resource_test.sh
+chmod +x resource_test.sh # make the script executable
+./resource_test.sh # run tests
 cd ..
 ```
 
-9. **Clean up Azure resources**
+9. **Clean up Azure resources:**
 To prevent unnecessary costs clean up all the Azure resources.
 ```bash
-cd terraform
-./stop.sh
+.scripting/stop.sh
 ```
 
 ## Troubleshooting
-Azure CLI login fails → Ensure you are using the correct account and subscription ID in .env.
-Terraform errors → Run terraform fmt && terraform validate to check syntax; delete .terraform/ if state lock issues occur.
-Permission denied on scripts → Make scripts executable with chmod +x *.sh.
-Docker issues → Ensure Docker is installed and the daemon is running.
+- Azure CLI login fails → Ensure you are using the correct account and subscription ID in .env.
+- Terraform errors → Run terraform fmt && terraform validate to check syntax; delete .terraform/ if state lock issues occur.
+- Permission denied on scripts → Make scripts executable with chmod +x *.sh.
+- Docker issues → Ensure Docker is installed and the daemon is running.
 
 ## Contributing
 Fork the repository, make changes, and submit a pull request. Ensure tests pass before submitting.

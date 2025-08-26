@@ -25,3 +25,7 @@ variable "admin_username" {
 variable "ssh_public_key" {
   type = string
 }
+
+variable "app_gateway_public_ip" {
+  type        = string
+}

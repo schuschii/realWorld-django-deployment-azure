@@ -40,14 +40,15 @@ module "bastion" {
 }
 
 module "vm" {
-  source            = "./modules/vm"
-  ssh_public_key    = file("${path.module}/keys/azure_id_rsa.pub")
-  rg_name           = module.resource_group.rg_name
-  location          = var.location
-  private_subnet_id = module.networking.private_subnet_id
-  vm_name           = var.vm_name
-  vm_size           = var.vm_size
-  admin_username    = var.admin_username
+  source                = "./modules/vm"
+  ssh_public_key        = file("${path.module}/keys/azure_id_rsa.pub")
+  rg_name               = module.resource_group.rg_name
+  location              = var.location
+  private_subnet_id     = module.networking.private_subnet_id
+  vm_name               = var.vm_name
+  vm_size               = var.vm_size
+  admin_username        = var.admin_username
+  app_gateway_public_ip = module.app_gateway.app_gw_public_ip
 }
 
 module "postgres_vm" {

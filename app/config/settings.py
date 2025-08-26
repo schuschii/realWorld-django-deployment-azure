@@ -22,13 +22,14 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/4.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-2jr-1j1%i(%pqej_8_ujp9l2n1vl%^i9y390o^n&nj_(z8!+ke')
+SECRET_KEY = os.getenv('APP_SECRET_KEY', 'django-insecure-2jr-1j1%i(%pqej_8_ujp9l2n1vl%^i9y390o^n&nj_(z8!+ke')
 
 # Only for testing/dev behind a trusted proxy (App Gateway)
 DEBUG = False
 
 # Use your App Gateway's public hostname or IP
-ALLOWED_HOSTS = ['74.248.129.179', 'localhost', '10.0.2.4']
+APP_GATEWAY_PUBLIC_IP = os.getenv('APP_GATEWAY_PUBLIC_IP')
+ALLOWED_HOSTS = [APP_GATEWAY_PUBLIC_IP, 'localhost', '10.0.2.4']
 
 # Disable HTTPS enforcement from proxy since traffic is HTTP
 SECURE_PROXY_SSL_HEADER = None
@@ -42,7 +43,7 @@ CSRF_COOKIE_SECURE = False  # Set to True if HTTPS is enabled
 SESSION_COOKIE_SECURE = False
 
 # If you use CSRF protection, allow HTTP from this host
-CSRF_TRUSTED_ORIGINS = ['http://74.248.129.179']
+CSRF_TRUSTED_ORIGINS = [f'http://{APP_GATEWAY_PUBLIC_IP}']
 
 # LOGIN URL for @login_required decorator
 LOGIN_URL = '/admin/login/'

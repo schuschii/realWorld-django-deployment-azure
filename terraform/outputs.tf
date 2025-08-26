@@ -71,8 +71,6 @@ output "postgres_vm_id" {
   value = module.postgres_vm.postgres_vm_id
 }
 
-
-
 # App Gateway module
 output "app_gw_public_ip" {
   value = module.app_gateway.app_gw_public_ip

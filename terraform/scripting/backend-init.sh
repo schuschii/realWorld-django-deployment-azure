@@ -34,9 +34,12 @@ if [ -d /home/azureuser/.env ]; then
     sudo rm -rf /home/azureuser/.env
 fi
 
-# Create .env with SECRET_KEY if missing
+# Create .env with SECRET_KEY and APP_GATEWAY_PUBLIC_IP if missing
 if [ ! -f /home/azureuser/.env ]; then
-    echo "SECRET_KEY=$(openssl rand -base64 32)" | sudo tee /home/azureuser/.env > /dev/null
+    sudo tee /home/azureuser/.env > /dev/null <<EOT
+SECRET_KEY=$(openssl rand -base64 32)
+APP_GATEWAY_PUBLIC_IP=${APP_GATEWAY_PUBLIC_IP}
+EOT
 fi
 
 # Set ownership and permissions

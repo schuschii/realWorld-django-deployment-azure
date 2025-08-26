@@ -1,10 +1,10 @@
 #!/bin/bash
 set -e
 
-# Build Docker image in app
-cd "$(dirname "$0")/../../app"
-echo ">>> Building Docker image in $(pwd)..."
+PROJECT_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 
+# Build Docker image in app directory
+cd "$PROJECT_ROOT/app"
 docker buildx build --platform linux/amd64 -t realworldacr.azurecr.io/realworld-django:latest .
 
 # Push Docker image to ACR 
@@ -12,8 +12,7 @@ az acr login --name realworldacr
 docker push realworldacr.azurecr.io/realworld-django:latest
 
 # Deploy to VM from ./terraform 
-cd "$(dirname "$0")/.."
-echo ">>> Back in $(pwd) (terraform/)"
+cd "$PROJECT_ROOT/terraform"
 az vm run-command invoke \
   --resource-group realworld-rg \
   --name backend-vm \

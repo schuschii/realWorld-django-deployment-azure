@@ -12,6 +12,10 @@ set +a
 
 # ---- Export TF_VARs for Terraform ----
 export TF_VAR_subscription_id="$ARM_SUBSCRIPTION_ID"
+export TF_VAR_postgres_user="$POSTGRES_USER"
+export TF_VAR_postgres_password="$POSTGRES_PASSWORD"
+export TF_VAR_postgres_db="$POSTGRES_DB"
+
 TF_VAR_ssh_public_key="$(cat ./keys/azure_id_rsa.pub)"
 export TF_VAR_ssh_public_key
 

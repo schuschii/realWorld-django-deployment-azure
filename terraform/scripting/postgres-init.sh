@@ -44,9 +44,9 @@ services:
     volumes:
       - db-data:/var/lib/postgresql/data
     environment:
-      - POSTGRES_USER=app_user
-      - POSTGRES_PASSWORD=SecureAppPassword123!
-      - POSTGRES_DB=postgres
+      - POSTGRES_USER="${postgres_user}"
+      - POSTGRES_PASSWORD="${postgres_password}"
+      - POSTGRES_DB="${postgres_db}"
 volumes:
   db-data:
 EOF
